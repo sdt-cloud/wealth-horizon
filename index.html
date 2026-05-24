@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Horizon // Siber Yatırım Simülatörü</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cyberpunk Background Grid Overlay -->
+    <div class="grid-overlay"></div>
+    <div class="radial-glow"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="glitch-text" data-text="WEALTH HORIZON">WEALTH HORIZON</span>
+                <span class="system-version">v1.0.4 // BETA</span>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator-dot"></span>
+                <span class="status-text">SİSTEM ÇEVRİMİÇİ / YATIRIM MODELLEME AKTİF</span>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT GRID -->
+        <div class="main-grid">
+            
+            <!-- LEFT COLUMN: CONTROLS DECK -->
+            <section class="panel glass-panel controls-deck">
+                <div class="panel-header">
+                    <span class="panel-icon">⚡</span>
+                    <h2>KONTROL PANELİ</h2>
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label-row">
+                        <label for="initial-capital">Başlangıç Sermayesi</label>
+                        <div class="control-input-group text-cyan">
+                            <span class="input-symbol">₺</span>
+                            <input type="number" id="num-initial-capital" min="0" max="1000000" step="5000" value="50000" class="control-num-input">
+                        </div>
+                    </div>
+                    <input type="range" id="initial-capital" min="0" max="1000000" step="5000" value="50000">
+                    <div class="control-min-max">
+                        <span>₺0</span>
+                        <span>₺1.000.000</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label-row">
+                        <label for="monthly-savings">Aylık Birikim</label>
+                        <div class="control-input-group text-green">
+                            <span class="input-symbol">₺</span>
+                            <input type="number" id="num-monthly-savings" min="100" max="50000" step="100" value="2500" class="control-num-input">
+                        </div>
+                    </div>
+                    <input type="range" id="monthly-savings" min="100" max="50000" step="100" value="2500">
+                    <div class="control-min-max">
+                        <span>₺100</span>
+                        <span>₺50.000</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label-row">
+                        <label for="annual-return">Yıllık Getiri Oranı</label>
+                        <div class="control-input-group text-pink">
+                            <input type="number" id="num-annual-return" min="1" max="100" step="1" value="24" class="control-num-input">
+                            <span class="input-symbol">%</span>
+                        </div>
+                    </div>
+                    <input type="range" id="annual-return" min="1" max="100" step="1" value="24">
+                    <div class="control-min-max">
+                        <span>%1</span>
+                        <span>%100</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label-row">
+                        <label for="time-horizon">Yatırım Vadesi</label>
+                        <div class="control-input-group text-cyan">
+                            <input type="number" id="num-time-horizon" min="1" max="40" step="1" value="15" class="control-num-input">
+                            <span class="input-symbol">Yıl</span>
+                        </div>
+                    </div>
+                    <input type="range" id="time-horizon" min="1" max="40" step="1" value="15">
+                    <div class="control-min-max">
+                        <span>1 Yıl</span>
+                        <span>40 Yıl</span>
+                    </div>
+                </div>
+
+                <!-- Simulation Info Panel -->
+                <div class="sim-speedometer">
+                    <div class="speed-grid">
+                        <div class="speed-cell">
+                            <span class="speed-title">Enflasyon Düzeltmesi</span>
+                            <span class="speed-status status-on">%0 (Nominal)</span>
+                        </div>
+                        <div class="speed-cell">
+                            <span class="speed-title">Bileşik Dönem</span>
+                            <span class="speed-status">Aylık</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CENTER COLUMN: VISUALIZER & TELEMETRY -->
+            <main class="center-stage">
+                
+                <!-- TOP CARD: HOLOGRAPHIC PROJECTION CHART -->
+                <section class="panel glass-panel chart-panel">
+                    <div class="panel-header">
+                        <span class="panel-icon">📈</span>
+                        <h2>BİLEŞİK BÜYÜME PROJEKSİYONU</h2>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot base-dot"></span>Ana Senaryo</span>
+                            <span class="legend-item"><span class="legend-dot compound-dot"></span>Bileşik Büyüme</span>
+                            <span class="legend-item scenario-legend-item hidden"><span class="legend-dot scenario-dot"></span>"Ne Olurdu?" Katkısı</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic SVG Canvas Viewport -->
+                    <div class="svg-container" id="svg-chart-container">
+                        <svg id="interactive-chart" width="100%" height="100%">
+                            <!-- Dynamic rendering inside app.js -->
+                        </svg>
+                        
+                        <!-- Real-time Holographic Cyberpunk Tooltip -->
+                        <div class="chart-tooltip" id="chart-tooltip">
+                            <div class="tooltip-year" id="tooltip-year">Yıl: --</div>
+                            <div class="tooltip-row">
+                                <span class="tooltip-label">Ana Birikim:</span>
+                                <span class="tooltip-value text-cyan" id="tooltip-base">₺0</span>
+                            </div>
+                            <div class="tooltip-row">
+                                <span class="tooltip-label">Bileşik Getiri:</span>
+                                <span class="tooltip-value text-green" id="tooltip-compound">₺0</span>
+                            </div>
+                            <div class="tooltip-row tooltip-bonus-row hidden">
+                                <span class="tooltip-label">"Ne Olurdu?" Katkısı:</span>
+                                <span class="tooltip-value text-pink" id="tooltip-bonus">₺0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BOTTOM CARD: TELEMETRY METRICS GRID -->
+                <section class="telemetry-grid">
+                    <div class="panel glass-panel metric-card border-cyan">
+                        <div class="metric-header">Toplam Yatırılan Anapara</div>
+                        <div class="metric-value font-tech" id="metric-total-invested">₺0</div>
+                        <div class="metric-footer">Simülasyon boyu elden yatırılan</div>
+                    </div>
+                    <div class="panel glass-panel metric-card border-green">
+                        <div class="metric-header">Kazanılan Toplam Getiri</div>
+                        <div class="metric-value font-tech" id="metric-total-interest">₺0</div>
+                        <div class="metric-footer">Bileşik büyüme sihirinin katkısı</div>
+                    </div>
+                    <div class="panel glass-panel metric-card border-pink">
+                        <div class="metric-header">Gelecekteki Toplam Servet</div>
+                        <div class="metric-value font-tech" id="metric-net-worth">₺0</div>
+                        <div class="metric-footer">Süre sonundaki nominal portföy</div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- RIGHT COLUMN: "WHAT-IF" SCENARIOS CONSOLE -->
+            <section class="panel glass-panel scenarios-deck">
+                <div class="panel-header">
+                    <span class="panel-icon">💡</span>
+                    <h2>"NE OLURDU?" KONSOLU</h2>
+                </div>
+                
+                <p class="scenarios-intro">
+                    Aşağıdaki günlük küçük harcamaları kıssaydın ve bu tasarrufları yatırımında değerlendirseydin ne olurdu? Aktif etmek için kartlara tıkla!
+                </p>
+
+                <div class="scenarios-grid" id="scenarios-list">
+                    <!-- Dynamic rendering inside app.js -->
+                </div>
+
+                <!-- Scenario Dynamic Comparison -->
+                <div class="comparison-summary" id="scenario-summary-panel">
+                    <div class="summary-status">YAPILAN TASARRUF ETKİSİ ANALİZİ</div>
+                    <div class="summary-value" id="total-scenarios-savings">₺0 / Aylık Ekstra</div>
+                    <div class="summary-comparison-text" id="savings-leverage-text">
+                        Yukarıdaki kartlardan seçim yaparak bileşik büyüme kaldıraç etkisini görebilirsiniz.
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Created with <span class="heart-emoji">❤️</span> by <a href="https://github.com/sdt-cloud" target="_blank" rel="noopener noreferrer" class="footer-link">Sedat</a></p>
+        </footer>
+    </div>
+
+    <!-- Hidden SVG filter definitions for Cyberpunk Glowing Effects -->
+    <svg class="hidden-svg-filters" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Neon green glow filter for the main chart line -->
+            <filter id="neon-glow-green" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+            
+            <!-- Neon cyan glow filter -->
+            <filter id="neon-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+
+            <!-- Neon pink glow filter -->
+            <filter id="neon-glow-pink" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Cyberpunk Glassmorphic Modal for Add/Edit Scenarios -->
+    <div class="modal-overlay hidden" id="scenario-modal">
+        <div class="modal-card glass-panel border-pink">
+            <div class="modal-header">
+                <span class="modal-title-text" id="modal-title">YENİ SENARYO EKLE</span>
+                <span class="modal-close-btn" id="modal-close">&times;</span>
+            </div>
+            <form id="scenario-form" onsubmit="return false;">
+                <input type="hidden" id="edit-scenario-id">
+                
+                <div class="form-group">
+                    <label for="sc-emoji">İkon / Emoji</label>
+                    <div class="emoji-picker-container">
+                        <input type="text" id="sc-emoji" maxlength="2" placeholder="☕" required value="☕">
+                        <div class="emoji-presets" id="emoji-presets">
+                            <span class="preset-emoji">☕</span>
+                            <span class="preset-emoji">🚭</span>
+                            <span class="preset-emoji">🍔</span>
+                            <span class="preset-emoji">📺</span>
+                            <span class="preset-emoji">🚗</span>
+                            <span class="preset-emoji">✈️</span>
+                            <span class="preset-emoji">🎮</span>
+                            <span class="preset-emoji">🛍️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sc-title">Senaryo Başlığı</label>
+                    <input type="text" id="sc-title" placeholder="Örn: Haftada 1 Kez Dışarıda Yemek" required maxlength="32">
+                </div>
+
+                <div class="form-group">
+                    <label for="sc-savings">Günlük Tasarruf Miktarı (₺)</label>
+                    <input type="number" id="sc-savings" placeholder="Örn: 80" min="1" max="100000" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-modal-cancel">VAZGEÇ</button>
+                    <button type="submit" class="btn btn-primary" id="btn-modal-submit">SİSTEME KAYDET</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
